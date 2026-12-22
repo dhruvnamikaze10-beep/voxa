@@ -1,0 +1,29 @@
+.progressbar {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.progressbar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  min-width: 0;
+  border-radius: inherit;
+  background: var(--correct);
+  transition: width 0.5s var(--ease-out);
+}
+
+.progressbar-fill::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.3);
+}

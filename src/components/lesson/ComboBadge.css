@@ -1,0 +1,22 @@
+.combo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  align-self: flex-start;
+  padding: var(--s-1) var(--s-3) var(--s-1) var(--s-2);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  animation: pop-in 0.3s var(--ease-out);
+}
+
+.combo strong {
+  font-weight: 900;
+}
+
+.combo-flame {
+  font-size: 1.1rem;
+  line-height: 1;
+}

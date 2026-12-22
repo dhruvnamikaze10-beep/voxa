@@ -1,0 +1,113 @@
+.letters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding-bottom: var(--s-6);
+}
+
+.letters-title {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-xl);
+}
+.letters-intro {
+  margin: 0 0 var(--s-2);
+  color: var(--ink-2);
+}
+
+.letters-group {
+  padding: var(--s-3) var(--s-4) var(--s-4);
+}
+.letters-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
+}
+.letters-group-title {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--ink-2);
+}
+
+.letters-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: var(--s-2);
+}
+
+.letters-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: var(--s-2) var(--s-1) var(--s-2);
+  border: 2px solid var(--border);
+  border-bottom-width: var(--press);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.letters-cell:hover,
+.letters-cell.is-open {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+.letters-char {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.letters-sound {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ink-3);
+  text-align: center;
+}
+.letters-bar {
+  width: 60%;
+  height: 4px;
+  margin-top: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.letters-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--correct);
+}
+
+.letters-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  margin-top: var(--s-3);
+  padding: var(--s-3);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.letters-detail-hint {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.letters-detail-ex {
+  font-weight: 800;
+}
+.letters-detail-roman,
+.letters-detail-en {
+  font-weight: 600;
+  color: var(--ink-3);
+}

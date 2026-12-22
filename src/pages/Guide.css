@@ -1,0 +1,239 @@
+.guide {
+  --unit-color: var(--unit-0);
+}
+
+.guide-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  font-weight: 900;
+}
+
+.guide-head {
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--unit-color) 75%, var(--ink));
+  border-bottom: var(--press) solid color-mix(in srgb, var(--unit-color) 62%, var(--ink));
+  color: var(--surface);
+}
+
+.guide-kicker {
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  opacity: 0.92;
+}
+
+.guide-title {
+  font-size: var(--fs-2xl);
+  font-weight: 900;
+}
+
+.guide-desc {
+  margin-top: var(--s-1);
+  font-weight: 700;
+}
+
+.guide-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+}
+
+.guide-section-plain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.guide-h2 {
+  font-size: var(--fs-lg);
+  font-weight: 900;
+}
+
+.guide-h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-md);
+  font-weight: 900;
+}
+
+.guide-lesson-num {
+  color: var(--ink-2);
+}
+
+.guide-done {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--correct-soft);
+  color: var(--correct-dark);
+  font-size: var(--fs-sm);
+}
+
+.guide-para {
+  color: var(--ink-2);
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.guide-hint {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.guide-target {
+  font-weight: 900;
+  font-size: var(--fs-lg);
+}
+
+.guide-roman {
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.guide-en {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.guide-examples,
+.guide-words,
+.guide-chat {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-examples {
+  gap: var(--s-2);
+}
+
+.guide-example {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.guide-example-text,
+.guide-word-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.guide-lesson {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4);
+}
+
+.guide-words > li + li {
+  border-top: 2px solid var(--surface-2);
+}
+
+.guide-word {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+}
+
+.guide-word-emoji {
+  flex: none;
+  width: 32px;
+  text-align: center;
+  font-size: 1.4rem;
+  color: var(--ink-3);
+}
+
+.guide-meter {
+  flex: none;
+  width: 56px;
+  height: 8px;
+}
+
+.guide-meter > span {
+  background: var(--unit-color);
+}
+
+@media (min-width: 600px) {
+  .guide-meter {
+    width: 96px;
+  }
+}
+
+/* ─── Dialogue preview ─────────────────────────────────────────────────── */
+
+.guide-chat {
+  gap: var(--s-3);
+}
+
+.guide-turn {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-2);
+  max-width: 88%;
+}
+
+.guide-turn--coach {
+  align-self: flex-start;
+}
+
+.guide-turn--you {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.guide-bubble {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-2) var(--s-4);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.guide-turn--coach .guide-bubble {
+  border-bottom-left-radius: 6px;
+}
+
+.guide-turn--you .guide-bubble {
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--surface));
+  background: var(--brand-soft);
+  border-bottom-right-radius: 6px;
+}
+
+.guide-turn .guide-target {
+  font-size: var(--fs-md);
+}
+
+.guide-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  text-align: center;
+  font-size: 2rem;
+}
+
+.guide-empty p {
+  font-size: var(--fs-md);
+}

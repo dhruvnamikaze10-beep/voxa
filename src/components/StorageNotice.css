@@ -1,0 +1,23 @@
+.storage-notice {
+  position: fixed;
+  z-index: 60;
+  top: var(--s-3);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: min(560px, calc(100vw - 2 * var(--s-3)));
+  padding: var(--s-3) var(--s-4);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.storage-notice p {
+  flex: 1;
+  margin: 0;
+}

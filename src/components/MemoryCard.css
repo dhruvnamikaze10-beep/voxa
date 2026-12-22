@@ -1,0 +1,64 @@
+.memory-card {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.memory-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+
+.memory-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--s-3);
+  margin: 0;
+}
+
+.memory-stat {
+  padding: var(--s-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.memory-stat dt {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.memory-stat dd {
+  margin: var(--s-1) 0 0;
+}
+
+.memory-stat strong {
+  font-size: var(--fs-xl);
+  color: var(--ink);
+}
+
+.memory-sub {
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.memory-pending {
+  color: var(--ink-3) !important;
+}
+
+.memory-help {
+  margin: var(--s-1) 0 0;
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+}
+
+.memory-now {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}

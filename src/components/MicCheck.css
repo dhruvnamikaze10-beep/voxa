@@ -1,0 +1,167 @@
+/* Microphone check card + shared mic button (.mic-btn, used by speak & talk screens). */
+
+.mic-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--brand);
+  border-bottom-width: calc(2px + var(--press));
+  border-bottom-color: var(--brand-edge);
+  background: var(--brand);
+  color: #fff;
+  font-size: 2.4rem;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.15s ease, filter 0.15s ease;
+}
+
+.mic-btn-md {
+  width: 68px;
+  height: 68px;
+  font-size: 1.8rem;
+}
+
+.mic-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.mic-btn:active:not(:disabled) {
+  transform: translateY(var(--press));
+  border-bottom-width: 2px;
+  margin-bottom: var(--press);
+}
+
+.mic-btn.is-listening {
+  background: var(--wrong);
+  border-color: var(--wrong);
+  border-bottom-color: var(--wrong-edge);
+  animation: mic-pulse 1.2s ease-out infinite;
+}
+
+.mic-btn:disabled {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+.mic-btn.is-processing:disabled {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  border-bottom-color: var(--brand-edge);
+  color: var(--brand);
+}
+
+@keyframes mic-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--wrong) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 20px transparent;
+  }
+}
+
+.mic-spinner {
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: var(--radius-pill);
+  border: 4px solid currentColor;
+  border-right-color: transparent;
+  animation: mic-spin 0.8s linear infinite;
+}
+
+@keyframes mic-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─── Card ─── */
+
+.mic-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  width: 100%;
+  max-width: var(--content-max);
+}
+
+.mic-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.mic-emoji {
+  font-size: 1.6rem;
+}
+
+.mic-text {
+  color: var(--ink-2);
+}
+
+.mic-sample {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--radius);
+  background: var(--brand-soft);
+}
+
+.mic-speaker {
+  color: var(--brand);
+  font-size: 1.5rem;
+}
+
+.mic-sample-text {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+.mic-action {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.mic-live {
+  color: var(--ink-3);
+  font-weight: 700;
+  min-height: 1.45em;
+}
+
+.mic-result {
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+
+.mic-result.is-pass {
+  background: var(--correct-soft);
+  color: var(--correct-dark);
+}
+
+.mic-result.is-fail {
+  background: var(--wrong-soft);
+  color: var(--wrong-dark);
+}
+
+.mic-note {
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.mic-note-warn {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.mic-skip {
+  align-self: center;
+}

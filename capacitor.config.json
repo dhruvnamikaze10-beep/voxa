@@ -1,0 +1,11 @@
+{
+  "appId": "app.voxa.learn",
+  "appName": "Voxa",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,433 @@
+/* Shared styles for every exercise component (prefix: .ex-) */
+
+.ex {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  width: 100%;
+}
+
+.ex-title {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.ex-title-em {
+  color: var(--brand-dark);
+}
+
+/* ─── Target text ─────────────────────────────────────────────────────────── */
+
+.ex-target {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ex-roman {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-3);
+  letter-spacing: 0.01em;
+}
+
+.ex-target-xl {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.ex-target-xl .ex-roman {
+  font-size: var(--fs-md);
+  margin-top: 2px;
+}
+
+.ex-prompt-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+/* ─── Coach + speech bubble ───────────────────────────────────────────────── */
+
+.ex-bubble-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-3);
+}
+
+.ex-coach {
+  font-size: 3.4rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ex-bubble {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  padding: var(--s-3) var(--s-4);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.ex-bubble::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  bottom: 14px;
+  width: 14px;
+  height: 14px;
+  background: var(--surface);
+  border-left: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  transform: rotate(45deg);
+}
+
+/* ─── Choice list (select-meaning) ────────────────────────────────────────── */
+
+.ex-choices {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.ex-choice,
+.ex-card,
+.ex-match {
+  border: 2px solid var(--border);
+  border-bottom-width: calc(2px + var(--press));
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+
+.ex-choice:hover:not(:disabled),
+.ex-card:hover:not(:disabled),
+.ex-match:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.ex-choice:active:not(:disabled),
+.ex-card:active:not(:disabled),
+.ex-match:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.ex-choice.is-selected,
+.ex-card.is-selected,
+.ex-match.is-selected {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+
+.ex-choice:disabled,
+.ex-card:disabled {
+  cursor: default;
+}
+
+.ex-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 56px;
+  padding: var(--s-3) var(--s-4);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  text-align: left;
+}
+
+.ex-choice-num {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ink-3);
+}
+
+.ex-choice.is-selected .ex-choice-num {
+  border-color: var(--brand);
+  color: var(--brand-dark);
+}
+
+/* ─── Picture cards (select-word) ─────────────────────────────────────────── */
+
+.ex-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.ex-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 150px;
+  padding: var(--s-4) var(--s-3);
+  text-align: center;
+}
+
+.ex-cards.is-text .ex-card {
+  min-height: 88px;
+}
+
+.ex-card-emoji {
+  font-size: 3.6rem;
+  line-height: 1;
+}
+
+.ex-card-text {
+  align-items: center;
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+@media (min-width: 560px) {
+  .ex-card {
+    min-height: 180px;
+  }
+  .ex-card-emoji {
+    font-size: 4.4rem;
+  }
+}
+
+/* ─── Tiles ───────────────────────────────────────────────────────────────── */
+
+.ex-tiles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+.ex-answer-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--s-3) var(--s-2);
+  min-height: 116px;
+  padding: var(--s-2) 0;
+  /* Ruled lines like a notebook: one every 58px. */
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 56px,
+    var(--border) 56px,
+    var(--border) 58px
+  );
+}
+
+.ex-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2);
+}
+
+.ex-tile-slot {
+  display: inline-flex;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.ex-tile {
+  min-height: 46px;
+  max-height: 46px;
+  white-space: nowrap;
+  padding: 0 var(--s-4);
+  border: 2px solid var(--border);
+  border-bottom-width: calc(2px + 3px);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  cursor: pointer;
+  animation: pop-in 0.18s var(--ease-out);
+  transition: transform 0.08s ease;
+}
+
+.ex-tile:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.ex-tile:disabled {
+  cursor: default;
+}
+
+.ex-tile.is-used {
+  visibility: hidden;
+  animation: none;
+}
+
+/* ─── Text entry ──────────────────────────────────────────────────────────── */
+
+.ex-textarea,
+.ex-input {
+  width: 100%;
+  padding: var(--s-3) var(--s-4);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ex-textarea {
+  min-height: 140px;
+  resize: none;
+}
+
+.ex-input {
+  min-height: 56px;
+}
+
+.ex-textarea:focus,
+.ex-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  background: var(--surface);
+}
+
+.ex-textarea:read-only,
+.ex-input:read-only {
+  color: var(--ink-2);
+}
+
+.ex-chars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: calc(-1 * var(--s-2));
+}
+
+.ex-char {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ex-char:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.ex-char:disabled {
+  color: var(--ink-3);
+  cursor: default;
+}
+
+/* ─── Listening ───────────────────────────────────────────────────────────── */
+
+.ex-listen {
+  display: flex;
+  justify-content: center;
+  padding: var(--s-3) 0;
+}
+
+/* ─── Match pairs ─────────────────────────────────────────────────────────── */
+
+.ex-match-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.ex-match-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.ex-match {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: var(--s-2) var(--s-3);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  text-align: center;
+}
+
+.ex-match .ex-target {
+  align-items: center;
+}
+
+.ex-match.is-matched {
+  border-color: var(--border);
+  background: var(--surface-2);
+  color: var(--locked);
+  cursor: default;
+  transform: scale(0.97);
+}
+
+.ex-match.is-matched .ex-roman {
+  color: var(--locked);
+}
+
+.ex-match.is-wrong {
+  border-color: var(--wrong);
+  background: var(--wrong-soft);
+  color: var(--wrong-dark);
+  animation: shake 0.4s ease;
+}
+
+/* ── Cloze (fill the gap) ───────────────────────────────────────────── */
+.ex-cloze-card {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-4);
+}
+
+.ex-cloze-sentence {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.ex-cloze-gap {
+  display: inline-block;
+  margin: 0 0.15em;
+  padding: 0 0.3em;
+  border-bottom: 3px solid var(--brand);
+  color: var(--brand);
+  text-align: center;
+  vertical-align: baseline;
+  min-height: 1.2em;
+}
+
+.ex-cloze-gap:not(.is-filled) {
+  background: var(--surface-2);
+  border-radius: 6px 6px 0 0;
+}
+
+.ex-cloze-meaning {
+  margin: 0;
+  color: var(--ink-2);
+  font-weight: 600;
+}

@@ -1,0 +1,102 @@
+.lp {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--surface);
+}
+
+/* ─── Header: close · progress · hearts ───────────────────────────────────── */
+
+.lp-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--surface);
+  padding: var(--s-3) var(--s-3) var(--s-2);
+}
+
+.lp-header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.lp-close {
+  flex-shrink: 0;
+  color: var(--ink-3);
+}
+
+.lp-hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-width: 52px;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  color: var(--heart);
+  font-size: var(--fs-lg);
+  font-weight: 900;
+}
+
+.lp-heart-icon {
+  display: inline-block;
+  line-height: 1;
+  animation: pop-in 0.35s var(--ease-out);
+}
+
+.lp-hearts.is-low .lp-heart-icon {
+  animation: lp-heartbeat 1.1s ease-in-out infinite;
+}
+
+/* ─── Exercise column ─────────────────────────────────────────────────────── */
+
+.lp-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: var(--s-4) var(--s-4) var(--s-6);
+}
+
+.lp-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  width: 100%;
+  max-width: var(--content-max);
+}
+
+@media (min-width: 720px) {
+  .lp-header {
+    padding: var(--s-5) var(--s-5) var(--s-3);
+  }
+
+  .lp-main {
+    align-items: flex-start;
+    padding-top: var(--s-6);
+  }
+}
+
+@media (min-height: 760px) and (min-width: 720px) {
+  .lp-main {
+    align-items: center;
+  }
+}
+
+.lp-shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes lp-heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.22);
+  }
+  30% {
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,178 @@
+.appshell {
+  min-height: 100%;
+}
+
+.appshell-skip {
+  position: absolute;
+  left: var(--s-3);
+  top: -100px;
+  z-index: 100;
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: 800;
+}
+
+.appshell-skip:focus {
+  top: var(--s-3);
+}
+
+/* ─── Navigation: bottom tab bar on mobile ─────────────────────────────── */
+
+.appshell-nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 30;
+  background: var(--surface);
+  border-top: 2px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.appshell-logo {
+  display: none;
+}
+
+.appshell-links {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.appshell-desktop-only {
+  display: none;
+}
+
+.appshell-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 60px;
+  padding: var(--s-1);
+  color: var(--ink-2);
+  font-size: 0.7rem;
+  font-weight: 800;
+  border-radius: var(--radius-sm);
+}
+
+.appshell-link-icon {
+  font-size: 1.45rem;
+  line-height: 1;
+  filter: grayscale(0.7);
+  opacity: 0.75;
+}
+
+.appshell-link.is-active {
+  color: var(--brand);
+}
+
+.appshell-link.is-active .appshell-link-icon {
+  filter: none;
+  opacity: 1;
+}
+
+.appshell-body {
+  min-width: 0;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0));
+}
+
+.appshell-main {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--s-4) var(--s-4) var(--s-6);
+  outline: none;
+}
+
+/* ─── Sidebar on tablets / desktop ─────────────────────────────────────── */
+
+@media (min-width: 900px) {
+  .appshell {
+    display: grid;
+    grid-template-columns: var(--nav-width) minmax(0, 1fr);
+  }
+
+  .appshell-nav {
+    position: sticky;
+    inset: 0 auto auto 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-top: none;
+    border-right: 2px solid var(--border);
+    padding: var(--s-5) var(--s-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-5);
+  }
+
+  .appshell-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: var(--s-2) var(--s-3);
+    color: var(--brand);
+    border-radius: var(--radius-sm);
+  }
+
+  .appshell-logo-mark {
+    font-size: 1.5rem;
+  }
+
+  .appshell-logo-word {
+    font-size: var(--fs-2xl);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .appshell-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+  }
+
+  .appshell-desktop-only {
+    display: block;
+  }
+
+  .appshell-link {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--s-3);
+    min-height: 52px;
+    padding: var(--s-2) var(--s-4);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    font-size: var(--fs-md);
+    color: var(--ink-2);
+  }
+
+  .appshell-link:hover {
+    background: var(--surface-2);
+  }
+
+  .appshell-link.is-active {
+    background: var(--brand-soft);
+    border-color: color-mix(in srgb, var(--brand) 40%, var(--surface));
+    color: var(--brand);
+  }
+
+  .appshell-body {
+    padding-bottom: 0;
+  }
+
+  .appshell-main {
+    padding: var(--s-5) var(--s-5) var(--s-7);
+  }
+}
+
+/* Learn page gets room for its right rail on wide screens */
+@media (min-width: 1100px) {
+  .appshell-body--wide .appshell-main {
+    max-width: calc(var(--content-max) + 360px);
+  }
+}

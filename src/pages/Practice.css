@@ -1,0 +1,271 @@
+.practice-title {
+  font-size: var(--fs-2xl);
+  font-weight: 900;
+}
+
+.practice-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.practice-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.practice-card {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: 84px;
+  padding: var(--s-4);
+  border: 2px solid var(--border);
+  border-bottom-width: calc(2px + var(--press));
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  transition: transform 0.08s ease, background-color 0.15s ease;
+}
+
+a.practice-card:hover {
+  background: var(--surface-2);
+}
+
+a.practice-card:active {
+  transform: translateY(2px);
+}
+
+.practice-card.is-disabled {
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+.practice-card.is-disabled .practice-card-icon {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.practice-card-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius);
+  background: var(--brand-soft);
+  font-size: 1.8rem;
+}
+
+.practice-card-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.practice-card-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  font-weight: 900;
+  font-size: var(--fs-lg);
+}
+
+.practice-card-badge {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.practice-card-desc {
+  color: var(--ink-2);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.practice-card-go {
+  font-size: var(--fs-2xl);
+  font-weight: 900;
+  color: var(--ink-3);
+}
+
+.practice-card-reason {
+  margin: var(--s-2) var(--s-2) 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.practice-inline-btn {
+  min-height: 32px;
+  padding: 0 var(--s-2);
+  border: none;
+  background: none;
+  color: var(--brand);
+  font-weight: 900;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.practice-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+}
+
+.practice-h2 {
+  font-size: var(--fs-lg);
+  font-weight: 900;
+}
+
+.practice-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.practice-list > li + li {
+  border-top: 2px solid var(--surface-2);
+}
+
+.practice-talk {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 60px;
+  padding: var(--s-2);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+
+.practice-talk:hover {
+  background: var(--surface-2);
+}
+
+.practice-talk-icon {
+  font-size: 1.5rem;
+}
+
+.practice-talk-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.practice-talk-title {
+  font-weight: 900;
+}
+
+.practice-talk-scene {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.practice-talk-done {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--correct-soft);
+  color: var(--correct-dark);
+  font-weight: 900;
+}
+
+.practice-word {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+}
+
+.practice-word-emoji {
+  flex: none;
+  width: 32px;
+  text-align: center;
+  font-size: 1.4rem;
+  color: var(--ink-3);
+}
+
+.practice-word-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.practice-word-target {
+  font-weight: 900;
+  font-size: var(--fs-lg);
+}
+
+.practice-word-roman {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-style: italic;
+}
+
+.practice-word-en {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.practice-word-meter {
+  flex: none;
+  width: 72px;
+  height: 10px;
+}
+
+.practice-word-meter > span.is-weak {
+  background: var(--wrong);
+}
+
+.practice-word-meter > span.is-mid {
+  background: var(--accent);
+}
+
+@media (min-width: 600px) {
+  .practice-word-meter {
+    width: 120px;
+  }
+}
+
+.practice-all-words {
+  margin-top: var(--s-3);
+}
+
+.practice-mission {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0 var(--s-2) var(--s-2) calc(1.5rem + var(--s-3) + var(--s-2));
+}
+
+.practice-mission-cando {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.practice-mission-best {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.practice-mission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}

@@ -1,0 +1,40 @@
+.ooh {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.ooh-heart {
+  font-size: 3.5rem;
+  line-height: 1;
+  animation: shake 0.5s ease 0.2s;
+}
+
+.ooh-body {
+  color: var(--ink-2);
+}
+
+.ooh-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  width: 100%;
+  margin-top: var(--s-3);
+}
+
+.ooh-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: var(--s-2);
+  padding: 2px var(--s-2);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  font-size: var(--fs-sm);
+}
+
+.ooh-hint {
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}

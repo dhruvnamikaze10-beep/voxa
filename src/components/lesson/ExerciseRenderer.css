@@ -1,0 +1,11 @@
+.exr {
+  width: 100%;
+  animation: exr-in 0.3s var(--ease-out);
+}
+
+@keyframes exr-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}

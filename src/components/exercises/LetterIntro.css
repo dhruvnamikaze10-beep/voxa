@@ -1,0 +1,113 @@
+.li-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-5) var(--s-4);
+  border: 2px solid var(--border);
+  border-bottom-width: var(--press);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+  animation: li-pop 0.35s var(--ease-out, ease-out);
+}
+
+.li-char {
+  font-size: clamp(4.5rem, 22vw, 7rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.li-sound-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.li-sound {
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.li-hint {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.li-example {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  margin-top: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.li-example:hover {
+  border-color: var(--brand);
+}
+
+.li-example-play {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+.li-example-play svg {
+  width: 22px;
+  height: 22px;
+}
+
+.li-example-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.li-example-kicker {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+.li-example-word {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.li-example-roman {
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+.li-example-en {
+  color: var(--ink-2);
+}
+
+@keyframes li-pop {
+  from {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .li-card {
+    animation: none;
+  }
+}
